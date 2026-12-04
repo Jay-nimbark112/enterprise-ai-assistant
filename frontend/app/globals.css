@@ -1,0 +1,117 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f8fafc;
+  --foreground: #0f172a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+button,
+a,
+[role="button"] {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+/* Dark mode */
+
+.app-dark {
+  color-scheme: dark;
+}
+
+.app-dark .bg-white {
+  background-color: #1e293b !important;
+}
+
+.app-dark .bg-slate-50 {
+  background-color: #0f172a !important;
+}
+
+.app-dark .bg-slate-100 {
+  background-color: #334155 !important;
+}
+
+.app-dark .bg-blue-50 {
+  background-color: #172554 !important;
+}
+
+.app-dark .bg-green-50 {
+  background-color: #064e3b !important;
+}
+
+.app-dark .bg-red-50 {
+  background-color: #450a0a !important;
+}
+
+.app-dark .border-slate-200,
+.app-dark .border-slate-100,
+.app-dark .border-slate-300 {
+  border-color: #334155 !important;
+}
+
+.app-dark .text-slate-900,
+.app-dark .text-slate-800 {
+  color: #f1f5f9 !important;
+}
+
+.app-dark .text-slate-700,
+.app-dark .text-slate-600 {
+  color: #cbd5e1 !important;
+}
+
+.app-dark .text-slate-500,
+.app-dark .text-slate-400 {
+  color: #94a3b8 !important;
+}
+
+.app-dark input,
+.app-dark textarea {
+  background-color: #1e293b;
+  color: #f1f5f9;
+  border-color: #475569;
+}
+
+.app-dark input::placeholder,
+.app-dark textarea::placeholder {
+  color: #94a3b8;
+}
+
+.app-dark button {
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.app-dark button:hover {
+  color: #f8fafc;
+}
+
+.app-dark button.bg-blue-600:hover {
+  background-color: #1d4ed8 !important;
+  color: #ffffff !important;
+}
+
+.app-dark button.bg-red-50:hover {
+  background-color: #7f1d1d !important;
+  color: #fecaca !important;
+}
+
+.app-dark button.border-slate-300:hover {
+  background-color: #334155 !important;
+  color: #ffffff !important;
+}
