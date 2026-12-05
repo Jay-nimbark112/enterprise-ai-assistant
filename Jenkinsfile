@@ -57,7 +57,7 @@ pipeline {
                         cp "$BACKEND_ENV" backend/.env
                         trap 'rm -f backend/.env' EXIT
 
-                        docker compose up -d --build backend frontend
+                        docker compose up -d --no-build backend frontend
                     '''
                 }
             }
