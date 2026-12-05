@@ -1,6 +1,7 @@
 
 import os
 import shutil
+import logging
 from contextlib import asynccontextmanager
 from fastapi.middleware.cors import CORSMiddleware 
 
@@ -24,6 +25,8 @@ from app.services.ingestion_service import IngestionService
 from app.services.chat_service import ChatService
 from app.services.gemini_llm import GeminiLLM
 
+
+logger = logging.getLogger(__name__)
 
 # Initialize shared services when FastAPI starts
 @asynccontextmanager
@@ -293,7 +296,9 @@ def chat(request: ChatRequest):
 
     except Exception as error:
 
+        logger.exception("Chat generation failed")
+
         raise HTTPException(
             status_code=500,
             detail="Failed to generate answer"
-        )
+        ) from error

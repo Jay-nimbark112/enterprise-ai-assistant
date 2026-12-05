@@ -59,3 +59,15 @@ pnpm-debug.log*
 .idea/
 .DS_Store
 Thumbs.db
+
+# Local backup data
+**/qdrant_data_local_backup/
+**/uploaded_documents_local_backup/
+
+# Accidental duplicate Dockerfile
+frontend/Dockerfile.txt
+
+# Local backup folders
+*_local_backup/
+**/*_local_backup/
+
