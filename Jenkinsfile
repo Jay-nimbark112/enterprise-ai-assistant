@@ -48,9 +48,18 @@ pipeline {
             steps {
                 echo 'Deploying application...'
 
-                sh '''
-                    docker compose up -d
-                '''
+                withCredentials([
+                    file(credentialsId: 'backend-env', variable: 'BACKEND_ENV')
+                ]) {
+                    sh '''
+                        set -eu
+
+                        cp "$BACKEND_ENV" backend/.env
+                        trap 'rm -f backend/.env' EXIT
+
+                        docker compose up -d --build backend frontend
+                    '''
+                }
             }
         }
     }
